@@ -32,7 +32,27 @@
 `sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config`
 
 ###### vi /etc/sysctl.d/dock.conf
+
 `net.bridge.bridge-nf-call-ip6tables = 1`
+
 `net.bridge.bridge-nf-call-iptables = 1`
+
+
+`vim /etc/docker/daemon.json`
+
+_{_
+  _"exec-opts": ["native.cgroupdriver=systemd"],_
+  _"log-driver": "json-file",_
+  _"log-opts": {_
+    _"max-size": "100m"_
+  _},_
+  _"storage-driver": "overlay2",_
+  _"storage-opts": [_
+    _"overlay2.override_kernel_check=true"_
+  _]_
+_}_
+
+
+
 
 `systemctl enable docker ;  systemctl start docker`
